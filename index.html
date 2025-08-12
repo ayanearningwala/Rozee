@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Portal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: #0073e6;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 {
+            margin: 0;
+        }
+        .nav-right {
+            display: flex;
+            gap: 20px;
+        }
+        .nav-right a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .nav-right a:hover {
+            text-decoration: underline;
+        }
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .auth-form {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            width: 300px;
+            text-align: center;
+        }
+        .auth-form h2 {
+            margin-top: 0;
+        }
+        .auth-form input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .auth-form button {
+            padding: 10px 20px;
+            background-color: #0073e6;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .auth-form button:hover {
+            background-color: #005bb5;
+        }
+        .auth-form a {
+            color: #0073e6;
+            text-decoration: none;
+        }
+        .auth-form a:hover {
+            text-decoration: underline;
+        }
+        .search-container {
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            background-color: white;
+        }
+        .search-container input {
+            padding: 10px;
+            margin-right: 10px;
+            width: 300px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .search-container button {
+            padding: 10px 20px;
+            background-color: #0073e6;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .search-container button:hover {
+            background-color: #005bb5;
+        }
+        .categories {
+            padding: 20px;
+            text-align: center;
+        }
+        .categories button {
+            padding: 10px 20px;
+            margin: 5px;
+            background-color: #0073e6;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .categories button:hover {
+            background-color: #005bb5;
+        }
+        .job-listings {
+            padding: 20px;
+        }
+        .job-listing {
+            background-color: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .job-listing h3 {
+            margin: 0;
+            color: #0073e6;
+        }
+        .job-listing p {
+            margin: 5px 0;
+            color: #555;
+        }
+        .job-listing button {
+            padding: 10px 20px;
+            background-color: #0073e6;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .job-listing button:hover {
+            background-color: #005bb5;
+        }
+        .post-job-container {
+            padding: 20px;
+            background-color: #0073e6; /* Same color as the header */
+            color: white; /* Text color for better contrast */
+            margin: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: none;
+        }
+        .post-job-container h2 {
+            margin-top: 0;
+        }
+        .post-job-container label {
+            display: block;
+            margin: 10px 0 5px;
+        }
+        .post-job-container input, .post-job-container select, .post-job-container textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .post-job-container button {
+            padding: 10px 20px;
+            background-color: #005bb5;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .post-job-container button:hover {
+            background-color: #004494;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="login-page" class="auth-container">
+        <div class="auth-form">
+            <h2>Login</h2>
+            <input type="email" id="login-email" placeholder="Email">
+            <input type="password" id="login-password" placeholder="Password">
+            <button onclick="login()">Login</button>
+            <p>Don't have an account? <a href="#" onclick="showSignup()">Sign Up</a></p>
+        </div>
+    </div>
+
+    <!-- Signup Page -->
+    <div id="signup-page" class="auth-container" style="display: none;">
+        <div class="auth-form">
+            <h2>Sign Up</h2>
+            <input type="text" id="signup-username" placeholder="Username">
+            <input type="email" id="signup-email" placeholder="Email">
+            <input type="password" id="signup-password" placeholder="Password">
+            <button onclick="signup()">Sign Up</button>
+            <p>Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
+        </div>
+    </div>
+
+    <!-- Main Job Portal (Hidden Initially) -->
+    <div id="main-portal" style="display: none;">
+        <header>
+            <h1>Rozee Clone</h1>
+            <div class="nav-right">
+                <a href="#" id="home-link">Home</a>
+                <a href="#" id="post-job-link">Post Job</a>
+                <a href="#" onclick="logout()">Logout</a>
+            </div>
+        </header>
+
+        <div id="home-page">
+            <div class="search-container">
+                <input type="text" id="search-job" placeholder="Search jobs...">
+                <input type="text" id="search-location" placeholder="Location">
+                <button onclick="searchJobs()">Search</button>
+            </div>
+            <div class="categories">
+                <button onclick="filterJobs('All')">All</button>
+                <button onclick="filterJobs('IT')">IT</button>
+                <button onclick="filterJobs('Marketing')">Marketing</button>
+                <button onclick="filterJobs('Engineering')">Engineering</button>
+            </div>
+            <div class="job-listings" id="job-listings">
+                <!-- Job listings will be dynamically added here -->
+            </div>
+        </div>
+
+        <div id="post-job-page" class="post-job-container">
+            <h2>Post a New Job</h2>
+            <label for="job-title">Job Title</label>
+            <input type="text" id="job-title" placeholder="Enter job title">
+
+            <label for="category">Category</label>
+            <select id="category">
+                <option>Select Category</option>
+                <option>IT</option>
+                <option>Marketing</option>
+                <option>Engineering</option>
+            </select>
+
+            <label for="employment-type">Employment Type</label>
+            <select id="employment-type">
+                <option>Full Time</option>
+                <option>Part Time</option>
+                <option>Contract</option>
+            </select>
+
+            <label for="location">Location</label>
+            <input type="text" id="location" placeholder="Enter location">
+
+            <label for="salary-min">Salary Range</label>
+            <div>
+                <input type="number" id="salary-min" placeholder="Minimum">
+                <input type="number" id="salary-max" placeholder="Maximum">
+            </div>
+
+            <label for="job-description">Job Description</label>
+            <textarea id="job-description" rows="4" placeholder="Enter job description"></textarea>
+
+            <label for="requirements">Job Requirements</label>
+            <textarea id="requirements" rows="4" placeholder="Enter job requirements"></textarea>
+
+            <label for="deadline">Application Deadline</label>
+            <input type="date" id="deadline">
+
+            <button type="submit" onclick="addJob()">Post Job</button>
+        </div>
+    </div>
+
+    <script>
+        let users = [];
+        let currentUser = null;
+        let jobs = [];
+
+        // Show Login Page
+        function showLogin() {
+            document.getElementById('login-page').style.display = 'flex';
+            document.getElementById('signup-page').style.display = 'none';
+        }
+
+        // Show Signup Page
+        function showSignup() {
+            document.getElementById('login-page').style.display = 'none';
+            document.getElementById('signup-page').style.display = 'flex';
+        }
+
+        // Login Function
+        function login() {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            const user = users.find(u => u.email === email && u.password === password);
+            if (user) {
+                currentUser = user;
+                document.getElementById('login-page').style.display = 'none';
+                document.getElementById('main-portal').style.display = 'block';
+                displayJobs('All'); // Show jobs after login
+            } else {
+                alert('Invalid email or password');
+            }
+        }
+
+        // Signup Function
+        function signup() {
+            const username = document.getElementById('signup-username').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            if (users.some(u => u.email === email)) {
+                alert('User already exists');
+            } else {
+                users.push({ username, email, password, jobs: [] });
+                alert('Signup successful! Please login.');
+                showLogin();
+            }
+        }
+
+        // Logout Function
+        function logout() {
+            currentUser = null;
+            document.getElementById('main-portal').style.display = 'none';
+            document.getElementById('login-page').style.display = 'flex';
+        }
+
+        // Add Job Function
+        function addJob() {
+            const job = {
+                title: document.getElementById('job-title').value,
+                category: document.getElementById('category').value,
+                employmentType: document.getElementById('employment-type').value,
+                location: document.getElementById('location').value,
+                salaryMin: document.getElementById('salary-min').value,
+                salaryMax: document.getElementById('salary-max').value,
+                description: document.getElementById('job-description').value,
+                requirements: document.getElementById('requirements').value,
+                deadline: document.getElementById('deadline').value,
+                postedBy: currentUser.email // Associate job with the current user
+            };
+            jobs.push(job);
+            currentUser.jobs.push(job); // Add job to the user's job list
+            displayJobs('All'); // Refresh job listings
+            document.getElementById('home-link').click(); // Go back to homepage
+        }
+
+        // Display Jobs Function
+        function displayJobs(category) {
+            const jobListings = document.getElementById('job-listings');
+            jobListings.innerHTML = '';
+            const userJobs = jobs.filter(job => job.postedBy === currentUser.email); // Filter jobs by current user
+            const filteredJobs = category === 'All' ? userJobs : userJobs.filter(job => job.category === category);
+            filteredJobs.forEach(job => {
+                const jobElement = document.createElement('div');
+                jobElement.className = 'job-listing';
+                jobElement.innerHTML = `
+                    <h3>${job.title}</h3>
+                    <p>Category: ${job.category}</p>
+                    <p>Employment Type: ${job.employmentType}</p>
+                    <p>Location: ${job.location}</p>
+                    <p>Salary Range: ${job.salaryMin} - ${job.salaryMax}</p>
+                    <p>Description: ${job.description}</p>
+                    <p>Requirements: ${job.requirements}</p>
+                    <p>Deadline: ${job.deadline}</p>
+                    <button onclick="applyJob('${job.title}')">Apply Now</button>
+                `;
+                jobListings.appendChild(jobElement);
+            });
+        }
+
+        // Filter Jobs Function
+        function filterJobs(category) {
+            displayJobs(category);
+        }
+
+        // Search Jobs Function
+        function searchJobs() {
+            const searchJob = document.getElementById('search-job').value.toLowerCase();
+            const searchLocation = document.getElementById('search-location').value.toLowerCase();
+            const userJobs = jobs.filter(job => job.postedBy === currentUser.email); // Filter jobs by current user
+            const filteredJobs = userJobs.filter(job => 
+                job.title.toLowerCase().includes(searchJob) && 
+                job.location.toLowerCase().includes(searchLocation)
+            );
+            displayJobs('All'); // Reset filter
+            const jobListings = document.getElementById('job-listings');
+            jobListings.innerHTML = '';
+            filteredJobs.forEach(job => {
+                const jobElement = document.createElement('div');
+                jobElement.className = 'job-listing';
+                jobElement.innerHTML = `
+                    <h3>${job.title}</h3>
+                    <p>Category: ${job.category}</p>
+                    <p>Employment Type: ${job.employmentType}</p>
+                    <p>Location: ${job.location}</p>
+                    <p>Salary Range: ${job.salaryMin} - ${job.salaryMax}</p>
+                    <p>Description: ${job.description}</p>
+                    <p>Requirements: ${job.requirements}</p>
+                    <p>Deadline: ${job.deadline}</p>
+                    <button onclick="applyJob('${job.title}')">Apply Now</button>
+                `;
+                jobListings.appendChild(jobElement);
+            });
+        }
+
+        // Apply Job Function
+        function applyJob(title) {
+            alert(`You have applied for the job: ${title}`);
+        }
+
+        // Handle Post Job Link Click
+        document.getElementById('post-job-link').addEventListener('click', function(event) {
+            event.preventDefault();
+            console.log('Post Job link clicked'); // Debugging
+            document.getElementById('home-page').style.display = 'none';
+            document.getElementById('post-job-page').style.display = 'block';
+        });
+
+        // Handle Home Link Click
+        document.getElementById('home-link').addEventListener('click', function(event) {
+            event.preventDefault();
+            console.log('Home link clicked'); // Debugging
+            document.getElementById('home-page').style.display = 'block';
+            document.getElementById('post-job-page').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
